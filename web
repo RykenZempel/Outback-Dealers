@@ -1,0 +1,60 @@
+<script>
+  // Your Real Car Inventory
+  const cars = [{
+      name: "1998 Nissan D21",
+      price: 6500,
+      mileage: 130000,
+      color: "Silver",
+      img: "https://images.unsplash.com/photo-1549927681-1d23c3c8c0b2"
+    },
+    {
+      name: "2002 GMC Envoy",
+      price: 4200,
+      mileage: 180000,
+      color: "Blue",
+      img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6"
+    },
+    {
+      name: "2002 Audi A6 4.2L",
+      price: 5500,
+      mileage: 160000,
+      color: "Grey",
+      img: "https://images.unsplash.com/photo-1617814076668-7c1b88a0bcb0"
+    },
+    {
+      name: "1998 Chevy Silverado 5.3L",
+      price: 7800,
+      mileage: 120000,
+      color: "Silver",
+      img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df"
+    }
+  ];
+
+  function displayCars(list) {
+    carList.innerHTML = "";
+    list.forEach((car, index) => {
+      carList.innerHTML += `
+      <div class="car-card">
+        <img src="${car.img}">
+        <h3>${car.name}</h3>
+        <p>Color: ${car.color}</p>
+        <p>Mileage: ${car.mileage.toLocaleString()} miles</p>
+        <p class="price">$${car.price.toLocaleString()}</p>
+        <button onclick="showDetails(${index})">View Details</button>
+      </div>
+    `;
+    });
+  }
+
+  function showDetails(index) {
+    const car = cars[index];
+    document.getElementById("modalContent").innerHTML = `
+    <h2>${car.name}</h2>
+    <p><strong>Price:</strong> $${car.price.toLocaleString()}</p>
+    <p><strong>Mileage:</strong> ${car.mileage.toLocaleString()} miles</p>
+    <p><strong>Color:</strong> ${car.color}</p>
+    <button onclick="closeModal()">Close</button>
+  `;
+    document.getElementById("modal").style.display = "flex";
+  }
+</script>
